@@ -1,6 +1,6 @@
 ## Trabalho final
 
-Classificação multirrótulo com Qwen3-4B + QLoRA para MIMIC-IV-ICD  (confirmar se é esse icd?)
+Classificação multirrótulo com Qwen3-4B + QLoRA para MIMIC-IV-ICD 
 
 **Equipe**: 
 - Ivina Lorena
