@@ -1,2 +1,7 @@
 data
 \.venv
+
+# Dados e artefatos locais
+/outputs/
+/data/
+/.venv/
