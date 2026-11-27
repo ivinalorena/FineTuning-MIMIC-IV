@@ -1,6 +1,6 @@
 # Codificação automática de diagnósticos ICD-10-CM com Qwen3-4B e QLoRA
 
-**Situação em 25/11/2026.** Os treinamentos com 2.000 e 10.000 notas foram concluídos. Nas mesmas 256 notas de validação, o F1 micro passou de **14,22% para 31,08%**. A avaliação final compara o Qwen original ao adaptador de 10 mil em uma amostra reservada de 6.000 notas. Os resultados de teste estão pendentes.
+**Situação em 27/11/2026.** Na validação com 256 notas, o F1 micro passou de 14,22% com o adaptador de 2 mil notas para 31,08% com o de 10 mil. No teste reservado com 6.000 notas de 4.008 pacientes, o Qwen original obteve **0,47% de F1 micro** e o adaptador de 10 mil obteve **30,50%**, ganho de **30,03 pontos percentuais**.
 
 ## Objetivo e construção da coorte
 
@@ -101,8 +101,29 @@ A tabela considera as 211 notas com listas válidas nas duas versões. As faixas
 
 A faixa de 10 ou mais notas respondeu por **398 dos 415 acertos adicionais (95,9%)**. Entre os 137 CIDs distintos ausentes do piloto e presentes nas referências desse subconjunto, 91 passaram a aparecer no treino ampliado. Esses 91 CIDs representavam 95 ocorrências na validação, das quais uma foi recuperada. Assim, ampliar o treino melhorou a cobertura do vocabulário, mas a recuperação dos códigos raros continua sendo uma limitação.
 
-## Avaliação final em andamento
+## Resultados finais na amostra de teste
 
 A partição de teste contém **12.169 notas de 6.567 pacientes**. A avaliação de toda a partição com os dois modelos foi estimada em 105 horas. Dado o prazo máximo de 72 horas, foi sorteada, sem reposição e com semente 42, uma amostra fixa de **6.000 notas de 4.008 pacientes**. O sorteio antecedeu a avaliação das previsões.
 
-O teste compara o **Qwen original** e o **adaptador de 10 mil do passo 1.000**, nas mesmas notas, com o protocolo de geração da validação. São **12.000 respostas previstas** e cerca de **52 horas de geração estimadas**. Cada resposta é salva individualmente para permitir retomada. A interpretação do desempenho final depende do cálculo das métricas nessa amostra reservada de teste.
+O Qwen original e o adaptador do passo 1.000 produziram **12.000 respostas**, seguindo o protocolo de geração e pontuação da validação. A geração somou **50,61 horas** na RTX 3060.
+
+| Métrica de teste | Qwen original | QLoRA 10 mil |
+|---|---:|---:|
+| Notas | 6.000 | 6.000 |
+| Listas válidas | 796 (13,27%) | 5.924 (98,73%) |
+| Listas vazias | 0 | 0 |
+| Respostas no limite de 512 tokens | 69,77% | 1,23% |
+| Acertos | 223 | 27.006 |
+| Códigos extras | 8.980 | 63.953 |
+| Códigos omitidos | 85.892 | 59.109 |
+| Precisão micro | 2,42% | 29,69% |
+| Recall micro | 0,26% | 31,36% |
+| **F1 micro** | **0,47%** | **30,50%** |
+| F1 macro | 0,05% | 2,83% |
+| CIDs com algum acerto entre 5.688 distintos | 54 | 720 |
+| Latência mediana por nota | 25,39 s | 8,76 s |
+| Tempo somado de geração | 34,11 h | 16,50 h |
+
+O adaptador recuperou 27.006 das 86.115 ocorrências de referência e produziu 63.953 previsões extras. O original entregou listas válidas em apenas 796 notas. Pelo protocolo, cada saída inválida gera zero predições, de modo que a comparação inclui tanto o cumprimento do formato quanto a seleção dos códigos.
+
+O F1 micro do adaptador ficou próximo ao da validação (31,08%). O F1 macro foi calculado sobre os 5.688 CIDs presentes nas referências de teste, dos quais 4.968 ficaram sem acerto. Na validação, a média macro abrangia 1.162 CIDs. A contribuição dos códigos raros para o resultado macro do teste exigiria uma análise por frequência nessa amostra.
