@@ -37,6 +37,8 @@ Teste com 6.000 notas de 4.008 pacientes. Os deltas em pontos percentuais usam o
 
 ## Diagrama da implementação
 
+[Abrir o diagrama em PNG](docs/diagram.png)
+
 ```mermaid
 flowchart TD
     subgraph Data["Data"]
