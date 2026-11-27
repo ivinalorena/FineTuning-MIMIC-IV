@@ -1,0 +1,37 @@
+flowchart TD
+    subgraph Data["Data"]
+        A["MIMIC-IV · PhysioNet credenciado"]
+        B["Diagnósticos ICD-10-CM"]
+        N["MIMIC-IV-Note · notas de alta"]
+        C["Junção por internação"]
+        D["Divisão aleatória por paciente"]
+        E["Checagem de vazamento"]
+        A --> B --> C --> D --> E
+        N --> C
+    end
+    subgraph Train["Train"]
+        F["Amostra de 10.000 notas"]
+        G["Qwen3-4B"]
+        H["QLoRA r=8 · NF4 4-bit"]
+        V["Validação em 256 notas"]
+        F --> H
+        G --> H
+        H --> V
+    end
+    subgraph Eval["Eval"]
+        I["Amostra de 6.000 notas"]
+        J["Geração com dois modelos"]
+        K["Métricas automáticas"]
+        I --> J --> K
+    end
+    subgraph Output["Output"]
+        L["Adaptador ajustado"]
+        M["Relatório de métricas"]
+    end
+    E --> F
+    E --> I
+    E --> V
+    H --> L
+    H --> J
+    G --> J
+    K --> M

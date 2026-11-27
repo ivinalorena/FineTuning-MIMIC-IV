@@ -1,7 +1,6 @@
-data
-\.venv
-
-# Dados e artefatos locais
-/outputs/
-/data/
+__pycache__/
+.ipynb_checkpoints/
 /.venv/
+/data/*
+!/data/.gitkeep
+/outputs/
