@@ -11,11 +11,11 @@ e avalia o Qwen3-4B [3] em modo de resposta direta.
 
 ## Objetivo
 
-Treinar um adaptador QLoRA em 10.000 notas de alta e medir a diferença de F1 micro e macro em relação ao Qwen3-4B original em 6.000 notas de teste reservadas por paciente.
+Avaliar o efeito do ajuste com QLoRA no desempenho do Qwen3-4B para identificar, a partir das notas de alta do MIMIC-IV, os códigos de diagnóstico ICD-10-CM registrados em cada internação.
 
 ## Pergunta de pesquisa
 
-Quanto o ajuste com QLoRA altera o desempenho do Qwen3-4B na codificação multirrótulo ICD-10-CM nas mesmas 6.000 notas de teste?
+Em comparação com o Qwen3-4B original, em que medida o ajuste com QLoRA melhora a capacidade do modelo de gerar listas válidas e recuperar os códigos de diagnóstico registrados?
 
 ## Grupo
 
